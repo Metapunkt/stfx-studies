@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stfx-study-adire"
+version = "0.1.0"
+description = "Non-canonical visual study: deterministic SVG renderings of an STFX field in an adire palette"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["stfx-core>=0.1.0", "stfx-lang>=0.1.0"]
+
+[project.scripts]
+stfx-study-adire = "stfx_study_adire.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["stfx_study_adire*"]
+
+[tool.setuptools.package-data]
+stfx_study_adire = ["examples/*.stfx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

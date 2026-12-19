@@ -28,6 +28,10 @@ pytest tests -v
 
 See [`noughts-and-crosses/README.md`](noughts-and-crosses/README.md) for details.
 
+### `adire/`
+
+A **non-canonical visual study** (package `stfx-study-adire`). It runs `v1_adire_d3.stfx` through `stfx-lang` and writes deterministic SVGs of the 256×256 field `F`, `mirror F`, and a labelled 2×2 Ìbejì grid in the E-B Àdìrẹ palette, with closure row C1 (row 177) outlined. SVG only; it needs `stfx-core` and `stfx-lang` from `Metapunkt/stfx`. See [`adire/README.md`](adire/README.md).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
