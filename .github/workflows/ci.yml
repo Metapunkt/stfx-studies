@@ -10,6 +10,10 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
+    env:
+      # Metapunkt/stfx is private and the default GITHUB_TOKEN cannot read it.
+      # Add a read-only token for that repo as the STFX_READ_TOKEN secret to run the adire tests.
+      HAS_STFX_TOKEN: ${{ secrets.STFX_READ_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,3 +26,18 @@ jobs:
           pip install -e noughts-and-crosses
       - name: Test noughts-and-crosses
         run: pytest noughts-and-crosses/tests -v
+      - name: Check out Metapunkt/stfx (private)
+        if: env.HAS_STFX_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: Metapunkt/stfx
+          token: ${{ secrets.STFX_READ_TOKEN }}
+          path: _stfx
+      - name: Install and test adire
+        if: env.HAS_STFX_TOKEN == 'true'
+        run: |
+          pip install -e _stfx -e _stfx/lang -e adire
+          pytest adire/tests -v
+      - name: Note skipped adire tests
+        if: env.HAS_STFX_TOKEN != 'true'
+        run: echo "::notice::adire tests skipped (STFX_READ_TOKEN secret not set; Metapunkt/stfx is private)"

@@ -1,0 +1,26 @@
+stfx 0.1
+title  "Àdìrẹ, after Validation 1"
+credit "STFX draws on Moyo Okediji's Artrithmetic."
+source "White paper, Appendix E-B §B.4"
+
+use lexicon ifa_odu@1                 -- Longe (1998) 4-bit codings; one binding among many
+
+seed V1 : grid<bit>[4,4] =
+  Ogbe    0000
+  Oyeku   1111
+  Iwori   1001
+  Odi     0110
+
+field F = expand V1 by xnor_kron@1 depth 3    -- 256 x 256; k = 4 seed factors
+
+law ibeji F                           -- checked from the seed alone, before anything runs
+
+exclude X1 "flat rows carry no rhythm" :
+  rows of F where constant            -- lowers to: every row digit in {Ogbe, Oyeku}
+
+close C1 : row F[Iwori, Odi, Ogbe, Oyeku]     -- outermost level first; row 177
+
+keep summary, twins of C1
+
+render C1 as tapestry :               -- optional; may be left with the artist
+  palette 0 -> #11182b, 1 -> #f2eee9  -- E-B Àdìrẹ palette
