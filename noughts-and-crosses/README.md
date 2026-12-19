@@ -1,8 +1,5 @@
 # STFX — Seed To Field Expansion
 
-> **Credit.** STFX descends from Artrhythmetic, which was inspired by and builds on Moyo Okediji's
-> Artrithmetic; this work credits Okediji's Artrithmetic explicitly.
-
 STFX is the new name for Ayodele Arigbabu's Artrhythmetic line of work. This package is a small,
 checkable reference implementation of its five stages in a deliberately toy domain, noughts and
 crosses:

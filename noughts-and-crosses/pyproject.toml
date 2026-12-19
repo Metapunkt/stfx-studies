@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "stfx-harness-noc"
 version = "0.1.0"
-description = "STFX - Seed To Field Expansion: declared rules, field, closure and audited trace (noughts-and-crosses reference) — draws on Moyo Okediji's Artrithmetic"
+description = "STFX - Seed To Field Expansion: declared rules, field, closure and audited trace (noughts-and-crosses reference)"
 license = { text = "MIT" }
 requires-python = ">=3.9"
 dependencies = []

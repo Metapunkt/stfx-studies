@@ -2,7 +2,7 @@
 
 Non-canonical toy implementations, conceptual probes, and sketches around **STFX (Seed To Field Expansion)**.
 
-STFX draws on Moyo Okediji's *Artrithmetic*. The canonical specs, kernel (`stfx-core`), language (`stfx-lang`), and mapper live in **[Metapunkt/stfx](https://github.com/Metapunkt/stfx)**. Nothing here is canonical: these studies may simplify or diverge from the canonical XNOR-Kronecker / Ìbejì algebra, and they live here so `Metapunkt/stfx` stays strictly canonical.
+STFX is Ayodele Arigbabu's artistic-research formalism, inspired by Moyo Okediji's *Artrithmetic*. The canonical specs, kernel (`stfx-core`), language (`stfx-lang`), and mapper live in **[Metapunkt/stfx](https://github.com/Metapunkt/stfx)**. Nothing here is canonical: these studies may simplify or diverge from the canonical XNOR-Kronecker / Ìbejì algebra, and they live here so `Metapunkt/stfx` stays strictly canonical.
 
 ## Contents
 
@@ -27,10 +27,6 @@ pytest tests -v
 ```
 
 See [`noughts-and-crosses/README.md`](noughts-and-crosses/README.md) for details.
-
-## Credits
-
-STFX draws on Moyo Okediji's *Artrithmetic*. Studies by Ayodele Arigbabu / Metapunkt.
 
 ## Licence
 
